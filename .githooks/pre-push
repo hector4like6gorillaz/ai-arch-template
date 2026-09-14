@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Nada se empuja a una rama protegida desde la máquina. El único camino es mergear un PR.
+# Igual que pre-commit: qué está protegido se lee de devflow.config.yml, no está escrito aquí.
+set -euo pipefail
+
+raiz="$(git rev-parse --show-toplevel)"
+# shellcheck source=../scripts/df-config.sh
+. "$raiz/scripts/df-config.sh"
+
+if [ "$(df_cfg_valor allow_direct_commits "$raiz")" = "true" ]; then
+  exit 0
+fi
+
+ws="$(df_nombre_workspace "$raiz")"
+protegidas="$(df_ramas_protegidas "$raiz")"
+
+# git entrega una línea por ref empujada: <ref local> <sha local> <ref remota> <sha remoto>
+while read -r _ref_local _sha_local ref_remota _sha_remoto; do
+  [ -n "${ref_remota:-}" ] || continue
+  while IFS= read -r protegida; do
+    [ -n "$protegida" ] || continue
+    if [ "$ref_remota" = "refs/heads/$protegida" ]; then
+      cat >&2 <<MSG
+
+✋ $ws: no se empuja nada a '$protegida'. Esa rama solo avanza cuando se mergea un PR.
+
+   Empuja tu rama de tarea y abre el PR:
+
+     git push -u origin \$(git symbolic-ref --short HEAD)
+     gh pr create --base $protegida
+
+   Detalle: workflow/GIT-CONVENTIONS.md § El repo de workflow va por PR.
+
+MSG
+      exit 1
+    fi
+  done <<< "$protegidas"
+done

@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Las ramas protegidas de este workspace no aceptan commits directos. Rama + PR, siempre.
+# Se activa con: git config core.hooksPath .githooks  (lo hace scripts/install-hooks.sh)
+#
+# Qué protege y en qué repo sale escrito NO está aquí: se lee de devflow.config.yml
+# (`workspace_repo.git.protected_branches` y `allow_direct_commits`). Un hook con el nombre
+# del proyecto adentro deja de proteger en cuanto alguien renombra la carpeta.
+set -euo pipefail
+
+raiz="$(git rev-parse --show-toplevel)"
+# shellcheck source=../scripts/df-config.sh
+. "$raiz/scripts/df-config.sh"
+
+# La regla se puede apagar en la config — pero es una decisión declarada, no un olvido.
+if [ "$(df_cfg_valor allow_direct_commits "$raiz")" = "true" ]; then
+  exit 0
+fi
+
+ws="$(df_nombre_workspace "$raiz")"
+rama="$(git symbolic-ref --quiet --short HEAD 2>/dev/null || echo '')"
+
+while IFS= read -r protegida; do
+  [ -n "$protegida" ] || continue
+  if [ "$rama" = "$protegida" ]; then
+    cat >&2 <<MSG
+
+✋ $ws: '$protegida' no acepta commits directos. Todo cambio entra por pull request.
+
+   Mueve lo que ya tienes a una rama y sigue ahí:
+
+     git checkout -b <type>/<TASK-ID>-<slug>
+     git commit ...
+     git push -u origin <type>/<TASK-ID>-<slug>
+     gh pr create --base $protegida
+
+   Detalle: workflow/GIT-CONVENTIONS.md § El repo de workflow va por PR.
+
+MSG
+    exit 1
+  fi
+done <<< "$(df_ramas_protegidas "$raiz")"

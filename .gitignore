@@ -1,0 +1,39 @@
+# Reportes locales — NUNCA se sincronizan a ningún repo.
+# Es un contrato, no una preferencia: la velocidad de cada quien vive solo en su máquina.
+# Compruébalo con `git check-ignore -v reports/velocity/` — si no responde, está mal.
+reports/
+
+# Locks de recursos de una sola instancia — la carpeta se versiona vacía, su contenido no
+.locks/*
+!.locks/.gitkeep
+
+# Secretos y entornos locales
+.env
+.env.*
+!.env.example
+
+# Documentos originales del cliente que no editamos (requerimientos, estimaciones, actas).
+# Descomenta si vas a guardarlos dentro del workspace.
+# docs/external-docs/
+
+# Config local del editor — puede referenciar rutas de repos de producto, nunca se versiona
+.vscode/
+.idea/
+
+# Basura del sistema
+.DS_Store
+Thumbs.db
+
+# ------------------------------------------------------------------------------------------
+# REPOS DE PRODUCTO clonados dentro de la raíz.
+# Agrega DOS líneas por cada uno cuando lo clones:
+#     <nombre>/          el clon
+#     <nombre>-*/        los worktrees por tarea, que `git worktree add ../<repo>-<TASK-ID>`
+#                        deja aquí mismo, en la raíz
+# Si se te olvida la segunda, el primer worktree que crees aparece como cambios sin comitear del
+# repo de workflow — y no es obvio de dónde salió.
+# ------------------------------------------------------------------------------------------
+# mi-api/
+# mi-api-*/
+# mi-web/
+# mi-web-*/

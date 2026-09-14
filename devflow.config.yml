@@ -1,0 +1,196 @@
+# devflow.config.yml — el único lugar donde se enciende o apaga algo opcional.
+# No edites un agente o un comando para "desactivarlo": cambia su `enabled` aquí.
+#
+# PLANTILLA SIN INSTANCIAR. Los `{{MARCADORES}}` los llena `/df-setup` (o tú a mano). Mientras
+# quede uno, este workspace no está listo para trabajar: /df-plan y /df-build lo van a decir.
+
+project:
+  name: "{{NOMBRE_DEL_PROYECTO}}"     # nombre humano, aparece en PR bodies y reportes
+  slug: "{{slug}}"                    # prefijo corto — se usa si renombras los comandos (/acme-plan)
+  language: es                        # es | en — idioma de los documentos de coordinación humana
+
+# --------------------------------------------------------------------------------------------
+# team: quién trabaja aquí. Un dev solo es un caso de este mismo mecanismo (una fila), no un modo
+# aparte. La identidad se resuelve SIEMPRE por `git config user.name` contra esta tabla — nunca
+# se adivina; si no matchea a nadie, el agente pregunta.
+#
+# El nombre tiene que ser EXACTAMENTE lo que devuelve `git config user.name` en la máquina de esa
+# persona. Si no coincide, la sesión no la reconoce y pregunta de quién es antes de escribir una
+# fila de velocity o firmar un commit — que es el comportamiento correcto, pero cuesta una
+# pregunta en cada sesión. Homológalo una vez y ya.
+# --------------------------------------------------------------------------------------------
+team:
+  - git_user_name: "{{GIT_USER_NAME}}"     # `git config user.name`, exacto
+    display_name: "{{Nombre visible}}"     # cómo se le nombra en reportes y PRs
+    velocity_file: "VELOCITY-{{slug-persona}}.md"   # dentro de reports/velocity/ — local, nunca se sincroniza
+    personal_branch: null                  # solo si git.personal_branches: true
+
+  # Agrega una fila por cada persona que se sume, con su propio archivo de velocity.
+  # - git_user_name: "Grace Hopper"
+  #   display_name: "Grace"
+  #   velocity_file: "VELOCITY-grace.md"
+  #   personal_branch: null
+
+# --------------------------------------------------------------------------------------------
+# git: la cadena de ramas y la convención de commits de los REPOS DE PRODUCTO. Los tramos
+# intermedios se pueden apagar. Este bloque es el default del workspace; un repo puede traer su
+# propio `git:` en `repos[]` cuando su rama de despliegue no es la global.
+# --------------------------------------------------------------------------------------------
+git:
+  main_branch: main                    # main | develop | master — el destino final por default
+  integration_branch: null             # null = sin tramo intermedio de equipo
+  personal_branches: false             # true si cada dev trabaja en su propia rama antes de integration_branch
+  hotfix_base: main                    # de dónde sale un hotfix — NUNCA de develop si ya hay producción desplegada
+  branch_pattern: "{type}/{task}-{slug}"
+  commit_convention: conventional      # type(scope): subject — ver workflow/GIT-CONVENTIONS.md
+  pr_target: main_branch
+  require_second_reviewer: false       # manda sobre quién MERGEA, no sobre quién revisa.
+                                       # true solo tiene sentido con más de una fila en team[], y
+                                       # el día que se prenda hay que subir también
+                                       # required_approving_review_count a 1 en el ruleset de
+                                       # GitHub — si cambia solo uno, manda GitHub.
+  delete_branch_on_merge: true         # la rama de tarea se borra al mergear, en origin Y en local.
+                                       # No se pierde historial: los commits ya viven en la rama base
+                                       # y el PR conserva su ref. Una rama mergeada que sigue viva es
+                                       # ruido que /df-status cuenta como trabajo en curso.
+
+# --------------------------------------------------------------------------------------------
+# workspace_repo: ESTE repo — el de workflow. No es un repo de producto, así que no vive en
+# `repos[]`, pero tiene reglas de git propias y son las más estrictas del workspace: las ramas
+# protegidas NO aceptan commits directos, de nadie. Todo entra mergeando un pull request.
+# Las tres capas que lo sostienen están en workflow/GIT-CONVENTIONS.md § El repo de workflow.
+#
+# Los hooks (.githooks/ y .claude/hooks/guard-main.sh) LEEN ESTE BLOQUE — no traen el nombre ni
+# la rama escritos adentro. Cambiar `protected_branches` aquí cambia lo que protegen.
+# --------------------------------------------------------------------------------------------
+workspace_repo:
+  name: "{{NOMBRE_DE_LA_CARPETA}}"     # informativo, para reportes. Los hooks usan el nombre real de la carpeta
+  path: .
+  kind: workflow
+  git:
+    main_branch: main
+    protected_branches: [main]         # no aceptan commit, merge ni push directo
+    require_pr: true                   # el único camino a main es un PR mergeado
+    allow_direct_commits: false        # ponerlo en true APAGA los tres hooks de golpe. Decisión declarada
+    pr_target: main_branch
+    branch_pattern: "{type}/{task}-{slug}"
+    delete_branch_on_merge: true
+  policy:
+    no_tool_signature: true            # nada de lo que este repo publica lleva firma de herramienta —
+                                       # ni commit, ni PR, ni comentario, ni tag. Lo hace cumplir
+                                       # .claude/hooks/guard-firma.sh
+  enforcement:                         # dónde vive cada capa; el detalle, en GIT-CONVENTIONS.md
+    local_hooks: .githooks             # pre-commit + pre-push, se prenden con scripts/install-hooks.sh
+    agent_hook: .claude/hooks/guard-main.sh    # PreToolUse en .claude/settings.json — frena al agente
+    github_ruleset: pendiente          # pendiente | activo — lo aplica la cuenta dueña del repo
+
+# --------------------------------------------------------------------------------------------
+# repos: cada repo de producto clonado dentro de la raíz. Agrega una entrada cuando clones uno,
+# y corre `/df-init <nombre>` para que detecte su stack y escriba sus standards con ejemplos
+# reales de ESE repo.
+#
+# `kind` NO está limitado a backend/frontend: es lo que decide qué agente implementa y qué forma
+# tiene la evidencia obligatoria. Los cinco valores y su despacho:
+#
+#   kind       Agente          Evidencia que exige la Fase 7
+#   ---------  --------------  -------------------------------------------------------------
+#   backend    backend-dev     consumo real del endpoint/CLI, .txt diffeable (request+response)
+#   frontend   frontend-dev    captura del navegador real, before-web-*.png / after-web-*.png
+#   mobile     mobile-dev      captura de dispositivo/emulador + turno en .locks/
+#   infra      generic-dev     la salida real del comando que aplica el cambio (plan/apply, diff)
+#   data       generic-dev     la consulta real corrida contra los datos, antes y después
+#   other      generic-dev     lo que declare `verify_surface` — obligatorio para este kind
+#
+# Un repo que no encaja en ninguno usa `kind: other` + `verify_surface`, y no se queda sin
+# compuerta: lo que cambia es CÓMO se verifica, nunca SI se verifica.
+# --------------------------------------------------------------------------------------------
+repos: []
+
+# Ejemplo de una entrada, para copiar cuando agregues el primer repo:
+# repos:
+#   - name: mi-api
+#     path: ./mi-api
+#     kind: backend                     # backend | frontend | mobile | infra | data | other
+#     stack: auto                       # auto = /df-init lo detecta; o fíjalo: "node-nest", "dotnet", ...
+#     isolation: worktree               # worktree | branch | auto
+#     dev_command: null                 # lo llena /df-init leyendo el repo
+#     test_command: null
+#     lint_command: null
+#     port: 5000
+#     locks: [db, port-5000]            # recursos de una sola instancia que este repo usa
+#     verify_surface: null              # OBLIGATORIO si kind: other — en una línea, qué se ejecuta
+#                                       # de verdad para comprobar que quedó (no "los tests pasan")
+#     git:                              # opcional — solo si este repo no sigue el `git:` global
+#       main_branch: develop            # ej. el repo despliega desde develop, no desde main
+#       pr_target: main_branch
+#     versioning:
+#       enabled: false
+#       strategy: npm                   # npm | manual — "manual" si el stack no tiene equivalente automatizado
+#       tag_prefix: "v"
+#       github_release: false
+
+# --------------------------------------------------------------------------------------------
+# agents: qué agentes están activos. Los núcleo no se apagan; los opcionales sí.
+# --------------------------------------------------------------------------------------------
+agents:
+  tech_planner: { enabled: true }
+  backend_dev: { enabled: true }
+  frontend_dev: { enabled: true }
+  generic_dev: { enabled: true }                # kinds infra/data/other — no se apaga si hay uno de esos
+  qa_tester: { enabled: true }
+  pr_reviewer: { enabled: true }
+  conformance_reviewer: { enabled: true }
+  security_reviewer: { enabled: false }         # prende con /df-security o aquí
+  mobile_dev:
+    enabled: false
+    platforms: [android]                        # android | ios | [android, ios]
+  adversary:
+    enabled: false                              # solo para tareas de riesgo alto
+
+# --------------------------------------------------------------------------------------------
+# gates: las compuertas del motor de fases (workflow/TASK-SESSION.md). Apagar una compuerta es
+# una decisión explícita, nunca un default silencioso — por eso cada una está aquí y no
+# hardcodeada en el motor.
+# --------------------------------------------------------------------------------------------
+gates:
+  reproduce_before_fix: true            # Fase 3 — no se arregla lo que no se vio
+  test_that_fails_without_fix: true     # Fase 6 — regla N1, no negociable en la práctica
+  evidence_required: true               # Fases 3 y 7 — before/after obligatorio
+  owner_approval_for_push: true         # Fase 8 — autorización explícita, cada vez
+  e2e_required: false                   # Fase 6.5 — enciéndelo si hay suite E2E real
+
+# --------------------------------------------------------------------------------------------
+# surfaces: exclusión mutua entre tareas paralelas. Glob → dueño. Dos tareas que tocan el mismo
+# glob NO corren en paralelo, aunque estén en máquinas distintas.
+# --------------------------------------------------------------------------------------------
+surfaces: []
+# - glob: "mi-api/src/migrations/**"
+#   owner: null                          # null = cualquiera, pero de una tarea a la vez
+# - glob: "mi-web/src/design-system/**"
+#   owner: "Ada"
+
+# schema_owners: el único escritor de un esquema — más estricto que `surfaces`, nunca en paralelo
+# ni entre personas distintas.
+schema_owners: []
+# - schema: "mi-api database migrations"
+#   owner: "Ada"
+
+# --------------------------------------------------------------------------------------------
+# task_sources: de dónde entra la tarea. `paste` no tiene dependencias y es el default seguro.
+# `backlog_file` resuelve un TASK-ID (ej. BK-01) contra el encabezado `### <ID> — ...` de un
+# backlog local — sin adaptador externo, porque el backlog vive en este mismo repo.
+# --------------------------------------------------------------------------------------------
+task_sources:
+  default: paste                        # paste | backlog_file | jira | github_issues | notion
+  backlog_file: { enabled: true, path: "docs/BACKLOG.md" }
+  jira: { enabled: false, project_key: null }
+  github_issues: { enabled: false }
+  notion: { enabled: false }
+
+# --------------------------------------------------------------------------------------------
+# limits: cupo de paralelismo — sube por evidencia medible, nunca por sensación. Si se acumula,
+# se baja el paralelismo; nunca se afloja una compuerta.
+# --------------------------------------------------------------------------------------------
+limits:
+  max_parallel_tasks_per_dev: 2
+  max_open_prs_per_dev: 2
