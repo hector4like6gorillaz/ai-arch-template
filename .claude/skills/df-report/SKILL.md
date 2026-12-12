@@ -1,6 +1,10 @@
 ---
-description: Regenera los rollups locales (por lane/persona) a partir de los archivos de
-  velocity, sin tocar los archivos fuente — son append-only.
+name: df-report
+model: haiku
+description: >-
+  Regenera los rollups locales (por lane/persona) a partir de los archivos de velocity, sin tocar
+  los archivos fuente — son append-only. Úsalo cuando pidan métricas: velocity, horas reales
+  contra estimadas, o cuántas tareas regresaron («¿cuánto me tardé?», «dame el reporte»).
 argument-hint: "[nada]"
 allowed-tools: Read, Bash(tail *)
 ---

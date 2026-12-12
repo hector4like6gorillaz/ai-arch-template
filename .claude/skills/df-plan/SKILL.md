@@ -1,6 +1,10 @@
 ---
-description: Ingiere una tarea (pegada por default, o vía el adaptador configurado en
-  task_sources) y delega en tech-planner para producir un plan verificado. No construye nada.
+name: df-plan
+description: >-
+  Ingiere una tarea (pegada por default, o vía el adaptador configurado en task_sources) y delega
+  en tech-planner para producir un plan verificado. No construye nada. Úsalo cuando pasen una
+  tarea, historia, ticket o bug nuevo, o pidan planear, analizar o desglosar algo antes de
+  programarlo («tengo esta tarea», «planea esto», «mira este bug»).
 argument-hint: "<TASK-ID> [texto de la tarea pegado, o referencia si hay un adaptador activo]"
 allowed-tools: Read, Grep, Glob, Write, Bash(date *), Bash(git config user.name),
   Bash(git fetch *), Bash(git checkout *), Bash(git switch *), Bash(git branch *),

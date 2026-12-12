@@ -22,7 +22,7 @@ necesite dispositivo mientras esperas. Nunca matas el proceso de otra tarea para
 
 1. Fase 3: reproduces en el dispositivo real, capturas
    `docs/tasks/<TASK-ID>/evidence/before-<android|ios>-<slug>.png`.
-2. Implementas, siguiendo la plantilla de stack (`react-native.md` u otra) en `.claude/skills/stacks/`.
+2. Implementas, siguiendo la skill de stack (`stack-react-native` u otra) en `.claude/skills/stack-<stack>/SKILL.md`.
 3. Fase 7: smoke completo en dispositivo, captura `after-<android|ios>-<slug>.png`, confirmando
    que el síntoma original desapareció ahí, no solo en la build web si el repo tiene una.
 4. Sueltas el lock al terminar la pata (no al cerrar la sesión), y **dejas el dispositivo

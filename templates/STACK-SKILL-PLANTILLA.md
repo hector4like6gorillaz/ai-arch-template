@@ -1,11 +1,11 @@
 ---
-name: stack-PLANTILLA
+name: stack-<stack>
 description: Molde para agregar un stack que este template todavía no trae. Cópialo como
-  `<stack>.md`, llénalo, y pon ese nombre en `repos[].stack`.
+  `.claude/skills/stack-<stack>/SKILL.md`, llénalo, y pon `<stack>` en `repos[].stack`.
 ---
 
-> **Esto es un molde, no una skill activa.** El archivo empieza con `_` para que se lea distinto
-> de los stacks reales. Cópialo, no lo edites.
+> **Esto es un molde, no una skill activa.** Vive en `templates/` y no en `.claude/skills/`
+> para que Claude no lo cargue como una skill real. Cópialo, no lo edites.
 >
 > Los stacks que el template ya trae: `node-nest`, `react-next`, `react-native`, `vue`, `dotnet`,
 > `java-spring`, `python-fastapi`, `go`. Si el tuyo no está —Rails, Laravel, Flutter, Swift,

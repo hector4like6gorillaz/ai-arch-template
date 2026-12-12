@@ -1,6 +1,9 @@
 ---
-description: Pausa una tarea en curso — cierra la fila de velocity como partial, resuelve el WIP,
-  suelta los locks tomados, y guarda + emite un handoff de resume.
+name: df-pause
+description: >-
+  Pausa una tarea en curso — cierra la fila de velocity como partial, resuelve el WIP, suelta los
+  locks tomados, y guarda + emite un handoff de resume. Úsalo cuando digan que dejan la tarea para
+  después o pidan guardar dónde quedaron («ya me voy», «lo dejamos aquí», «pausa esto»).
 argument-hint: "[TASK-ID] [notas de dónde quedaste]"
 allowed-tools: Read, Edit, Write, Bash(git *), Bash(date *), Bash(cat .locks/*), Bash(rm .locks/*), AskUserQuestion
 ---

@@ -20,7 +20,7 @@ profunda solo cuando su columna "ábrela cuando…" aplica a lo que estás escri
 por su cuenta — no necesitas precargarlas para esa revisión.
 
 **Este documento es agnóstico de stack a propósito.** Lo propio de un framework vive en dos
-lugares distintos: `.claude/skills/stacks/<stack>.md` (las trampas conocidas del framework) y
+lugares distintos: `.claude/skills/stack-<stack>/SKILL.md` (las trampas conocidas del framework) y
 `CODING-STANDARDS-BACKEND-<repo>.md` en esta misma carpeta, que **escribe `/df-init` leyendo el
 repo real** y donde cada regla cita `archivo:línea` de ese proyecto. Una regla sin cicatriz local
 no se obedece; por eso las genéricas viven aquí y las que muerden se generan allá.
@@ -38,7 +38,7 @@ cumple depende del stack, y el stack lo decide el repo, no este archivo.
   `FormRequest` de Laravel o un struct con tags de validación en Go son la misma regla.
 - Si un principio **no aplica** a tu stack, se dice en el `CODING-STANDARDS-<KIND>-<repo>.md` que
   escribe `/df-init`, con la razón. No se borra de aquí, y tampoco se finge que se cumple.
-- Lo propio del framework va en `.claude/skills/stacks/<stack>.md`; lo propio de tu repo, en el
+- Lo propio del framework va en `.claude/skills/stack-<stack>/SKILL.md`; lo propio de tu repo, en el
   `CODING-STANDARDS-*` que `/df-init` genera citando `archivo:línea` reales. **Una regla sin
   cicatriz local no se obedece** — por eso las genéricas viven aquí y las que muerden se generan
   allá.

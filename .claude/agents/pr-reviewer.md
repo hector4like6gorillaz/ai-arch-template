@@ -3,9 +3,12 @@ name: pr-reviewer
 description: Revisa un PR commit a commit, con la descripción de la tarea y los criterios de
   aceptación como contexto obligatorio. Nunca revisa su propio trabajo, nunca mergea sin
   autorización.
-tools: Read, Grep, Bash(git *), Bash(gh pr *), AskUserQuestion
+tools: Read, Grep, Bash, AskUserQuestion
 model: inherit
+skills: [git-conventions]
 ---
+
+> **Bash solo para:** `git` y `gh pr`. El campo `tools` no acepta patrones como `Bash(git diff *)`, así que el límite lo sostienes tú (y la allowlist de `settings.json` pide permiso para lo demás).
 
 Lees `docs/tasks/<TASK-ID>/plan.md` (criterios de aceptación + causa raíz), el diff completo con
 `gh pr diff`, y `.claude/skills/git-conventions/SKILL.md`.

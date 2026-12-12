@@ -1,6 +1,6 @@
 # Qué trae este template que el blueprint todavía no
 
-`ARQUITECTURA-DEVFLOW.md` (en esta misma carpeta) es el documento que generó la primera instancia
+`archivo/ARQUITECTURA-DEVFLOW.md` es el documento que generó la primera instancia
 de DevFlow. Sigue siendo la mejor explicación del **porqué** de cada pieza, y por eso se conserva
 tal cual.
 
@@ -79,7 +79,7 @@ En la instancia original, las standards de backend acabaron llenas de NestJS y l
 decisiones de ese cliente. Funcionaba ahí y no servía para nada más.
 
 En el template se separó en tres capas: el principio (las skills), las trampas del framework
-(`stacks/<stack>.md`, con `_PLANTILLA.md` para agregar el tuyo) y lo de tu repo
+(`.claude/skills/stack-<stack>/SKILL.md`, con `templates/STACK-SKILL-PLANTILLA.md` para agregar el tuyo) y lo de tu repo
 (`CODING-STANDARDS-*`, que escribe `/df-init` citando `archivo:línea` reales).
 
 ## 8. `/df-setup` y `scripts/bootstrap.sh`

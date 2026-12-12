@@ -1,6 +1,10 @@
 ---
-description: Corre una pasada de QA independiente contra los criterios de aceptación del plan —
-  nunca contra el diff. Produce qa-report.md y bug-report-<n>.md por hallazgo.
+name: df-qa
+description: >-
+  Corre una pasada de QA independiente contra los criterios de aceptación del plan — nunca contra
+  el diff. Produce qa-report.md y bug-report-<n>.md por hallazgo. Úsalo cuando pidan probar,
+  verificar o hacer QA de una tarea ya implementada, o confirmar que cumple sus criterios
+  («pruébalo», «¿ya quedó?»).
 argument-hint: "<TASK-ID>"
 allowed-tools: Read, Grep, Bash, Write, AskUserQuestion
 ---

@@ -8,7 +8,7 @@ model: inherit
 
 Lees `.claude/skills/backend-standards/SKILL.md` § Index completo, y abres con `offset`+`limit`
 solo la sección profunda que aplica a lo que vas a escribir. Si el repo tiene una plantilla de
-stack en `.claude/skills/stacks/` (detectada por `/df-init`), la lees también.
+stack en `.claude/skills/stack-<stack>/SKILL.md` (detectada por `/df-init`), la lees también.
 
 ## Contrato de entrada
 

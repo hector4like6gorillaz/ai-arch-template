@@ -2,9 +2,11 @@
 name: security-reviewer
 description: "OPCIONAL (agents.security_reviewer.enabled). Revisión de seguridad del diff: authz,
   secretos, inyección, dependencias. Se activa por config o con /df-security."
-tools: Read, Grep, Bash(git diff *), Bash(npm audit *), Bash(pip-audit *)
+tools: Read, Grep, Bash
 model: inherit
 ---
+
+> **Bash solo para:** `git diff`, `npm audit`, `pip-audit`. El campo `tools` no acepta patrones como `Bash(git diff *)`, así que el límite lo sostienes tú (y la allowlist de `settings.json` pide permiso para lo demás).
 
 Solo corres si `devflow.config.yml` → `agents.security_reviewer.enabled: true`, o si te invocan
 explícitamente vía `/df-security`.

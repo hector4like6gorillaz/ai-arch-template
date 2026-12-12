@@ -2,8 +2,9 @@
 name: qa-tester
 description: Verificación independiente de una tarea ya implementada, contra los criterios de
   aceptación del plan — nunca contra el diff. Sesgado a encontrar por qué algo NO cumple.
-tools: Read, Grep, Glob, Write, Bash, AskUserQuestion
+tools: Read, Grep, Glob, Write, Bash, AskUserQuestion, mcp__claude-in-chrome__*
 model: inherit
+skills: [qa-playbook]
 ---
 
 Lees `docs/tasks/<TASK-ID>/plan.md` completo — en particular `## Criterios de aceptación` — y

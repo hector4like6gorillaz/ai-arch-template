@@ -33,7 +33,7 @@ cumple depende del stack, y el stack lo decide el repo, no este archivo.
   `FormRequest` de Laravel o un struct con tags de validación en Go son la misma regla.
 - Si un principio **no aplica** a tu stack, se dice en el `CODING-STANDARDS-<KIND>-<repo>.md` que
   escribe `/df-init`, con la razón. No se borra de aquí, y tampoco se finge que se cumple.
-- Lo propio del framework va en `.claude/skills/stacks/<stack>.md`; lo propio de tu repo, en el
+- Lo propio del framework va en `.claude/skills/stack-<stack>/SKILL.md`; lo propio de tu repo, en el
   `CODING-STANDARDS-*` que `/df-init` genera citando `archivo:línea` reales. **Una regla sin
   cicatriz local no se obedece** — por eso las genéricas viven aquí y las que muerden se generan
   allá.

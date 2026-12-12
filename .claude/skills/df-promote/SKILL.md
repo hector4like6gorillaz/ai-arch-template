@@ -1,6 +1,9 @@
 ---
-description: "Solo si git.integration_branch está configurado. Lado autor del único salto con
-  segundo revisor: rama personal → rama de integración."
+name: df-promote
+description: >-
+  Solo si git.integration_branch está configurado. Lado autor del único salto con segundo revisor:
+  rama personal → rama de integración. Úsalo cuando pidan promover o subir la rama personal a la
+  rama de integración («súbelo a develop», «promueve mis cambios»).
 argument-hint: "[notas]"
 allowed-tools: Read, Grep, Bash(git *), Bash(gh pr *), AskUserQuestion
 ---

@@ -136,9 +136,8 @@ Y tres cosas por cada uno:
 ai-arch-mi-proyecto/
 ├── .claude/
 │   ├── agents/        10 agentes por rol — quién hace qué y qué evidencia deja
-│   ├── commands/      13 comandos /df-* — el ritmo de trabajo
 │   ├── hooks/         2 compuertas que frenan al agente antes de que ejecute
-│   ├── skills/        reglas de código: 3 de standards + stacks/ por framework
+│   ├── skills/        los 13 /df-* (el ritmo de trabajo) + standards + stack-<framework>/
 │   └── settings.json  allowlist curada + declaración de los hooks
 ├── .githooks/         pre-commit y pre-push — la misma regla, del lado de git
 ├── docs/
@@ -201,9 +200,9 @@ principio, no la sintaxis.**
 
 Lo específico vive en dos capas debajo:
 
-- `.claude/skills/stacks/<stack>.md` — las trampas del framework. Vienen ocho
+- `.claude/skills/stack-<stack>/SKILL.md` — las trampas del framework. Vienen ocho
   (`node-nest`, `react-next`, `react-native`, `vue`, `dotnet`, `java-spring`, `python-fastapi`,
-  `go`) y **`_PLANTILLA.md` es el molde para el tuyo** — Django, Laravel, Rails, Flutter, Rust,
+  `go`) y **`templates/STACK-SKILL-PLANTILLA.md` es el molde para el tuyo** — Django, Laravel, Rails, Flutter, Rust,
   lo que sea. Diez minutos.
 - `CODING-STANDARDS-<KIND>-<repo>.md` — lo escribe `/df-init` **leyendo tu repo**, citando
   `archivo:línea` reales. Una regla sin cicatriz local no se obedece.
@@ -282,7 +281,7 @@ una instrucción que llega en cada sesión. Se apaga en
 |---|---|
 | **Toca siempre** | `devflow.config.yml`, `docs/BACKLOG.md`, `docs/DECISIONS.md`, los `CODING-STANDARDS-*` que genera `/df-init` |
 | **Toca cuando aprendas algo** | Las skills de standards y los documentos de `workflow/` — **con el caso que lo motivó escrito**. Una regla sin la cicatriz que la explica se desobedece en la primera prisa |
-| **Casi nunca** | `.claude/agents/` y `.claude/commands/` — son el mecanismo, y es el mismo para cualquier proyecto. Si te dan ganas de editarlos para apagar algo, la respuesta está en la config |
+| **Casi nunca** | `.claude/agents/` y `.claude/skills/df-*/` — son el mecanismo, y es el mismo para cualquier proyecto. Si te dan ganas de editarlos para apagar algo, la respuesta está en la config |
 | **Nunca** | Quitar una compuerta porque estorbó una vez. Si estorba de verdad, apágala en `gates` — declarado, con su razón en `DECISIONS.md` |
 
 ---
@@ -305,7 +304,7 @@ neutro — una regla sin ejemplo no se entiende.
 
 ## De dónde salió esto
 
-`devflow-maestro/ARQUITECTURA-DEVFLOW.md` es el blueprint que generó la primera instancia: la
+`devflow-maestro/archivo/ARQUITECTURA-DEVFLOW.md` es el blueprint que generó la primera instancia: la
 arquitectura contada como instrucciones ejecutables, con el porqué de cada decisión. Está destilado
 de un workspace que corrió meses en producción.
 
