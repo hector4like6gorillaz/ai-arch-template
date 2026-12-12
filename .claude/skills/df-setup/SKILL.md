@@ -1,7 +1,11 @@
 ---
-description: Instancia este template como un workspace de verdad — pregunta lo mínimo, llena
+name: df-setup
+description: >-
+  Instancia este template como un workspace de verdad — pregunta lo mínimo, llena
   devflow.config.yml, escribe el README y el CLAUDE.md del proyecto, prende los hooks y deja la
-  raíz lista para clonar repos. Se corre UNA vez, al abrir el template por primera vez.
+  raíz lista para clonar repos. Se corre UNA vez, al abrir el template por primera vez. Úsalo
+  cuando pidan configurar, instanciar o arrancar este template por primera vez («arma el
+  proyecto», «configura el workspace»).
 argument-hint: "[nada — pregunta lo que necesita]"
 allowed-tools: Read, Grep, Glob, Write, Edit, Bash(git *), Bash(gh *), Bash(bash scripts/*), Bash(ls *), Bash(cat *), Bash(mv *), Bash(cp *), Bash(mkdir *), Bash(date *), AskUserQuestion
 ---

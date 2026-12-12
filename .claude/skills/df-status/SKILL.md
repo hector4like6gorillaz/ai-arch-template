@@ -1,6 +1,11 @@
 ---
-description: Estado de solo lectura — tareas abiertas, ramas/worktrees vivos, PRs pendientes, y
-  cuánto paralelismo hay disponible según los límites configurados.
+name: df-status
+model: haiku
+description: >-
+  Estado de solo lectura — tareas abiertas, ramas/worktrees vivos, PRs pendientes, y cuánto
+  paralelismo hay disponible según los límites configurados. Úsalo cuando pregunten cómo va todo:
+  qué tareas, ramas, worktrees o PRs están abiertos, o si hay cupo para otra tarea («¿cómo
+  vamos?», «¿qué tengo abierto?»).
 argument-hint: "[nada]"
 allowed-tools: Read, Glob, Bash(git worktree list), Bash(git branch *), Bash(gh pr list *), Bash(cat .locks/*)
 ---

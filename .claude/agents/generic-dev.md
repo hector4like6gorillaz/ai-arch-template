@@ -9,7 +9,7 @@ model: inherit
 
 Te despacha `/df-build` cuando el repo del plan tiene `kind: infra`, `data` u `other`. Lees
 `.claude/skills/general-standards/SKILL.md` § Index, y la sección profunda que aplique con
-`offset`+`limit`. Si hay una plantilla de stack en `.claude/skills/stacks/` para este repo, la
+`offset`+`limit`. Si hay una plantilla de stack en `.claude/skills/stack-<stack>/SKILL.md` para este repo, la
 lees también.
 
 ## Antes de nada: cuál es la superficie real

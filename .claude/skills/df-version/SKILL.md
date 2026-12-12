@@ -1,7 +1,11 @@
 ---
-description: "OPCIONAL (repos[].versioning.enabled). Deriva el bump de versión (patch/minor/major)
-  de los commits conventional desde el último tag y corre npm version (o el equivalente del
-  stack). Se corre en la rama de la tarea: el bump viaja dentro de su PR, no después del merge."
+name: df-version
+description: >-
+  OPCIONAL (repos[].versioning.enabled). Deriva el bump de versión (patch/minor/major) de los
+  commits conventional desde el último tag y corre npm version (o el equivalente del stack). Se
+  corre en la rama de la tarea: el bump viaja dentro de su PR, no después del merge. Úsalo cuando
+  pidan subir versión, hacer bump, etiquetar o sacar un release de un repo («sube la versión»,
+  «saca el release»).
 argument-hint: "<repo> [patch|minor|major — fuerza el bump en vez de derivarlo]"
 allowed-tools: Read, Bash(git *), Bash(npm version *), Bash(npm --prefix * version *), Bash(gh release create *), AskUserQuestion
 ---

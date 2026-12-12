@@ -1,7 +1,11 @@
 ---
-description: Detecta el stack de cada repo, completa su entrada en devflow.config.yml y escribe
-  las standards profundas leyendo el repo real. Se corre después de clonar un repo dentro de la
-  raíz — la primera vez, y de nuevo cada vez que agregues uno.
+name: df-init
+description: >-
+  Detecta el stack de cada repo, completa su entrada en devflow.config.yml y escribe las standards
+  profundas leyendo el repo real. Se corre después de clonar un repo dentro de la raíz — la
+  primera vez, y de nuevo cada vez que agregues uno. Úsalo cuando se clone o agregue un repo
+  dentro del workspace, o pidan detectar el stack o generar las standards de un repo («ya cloné la
+  api», «prepara este repo»).
 argument-hint: "[nombre-de-repo opcional]"
 allowed-tools: Read, Grep, Glob, Write, Edit, Bash(git *), Bash(gh auth status), Bash(ls *), Bash(cat *), AskUserQuestion
 ---
@@ -26,8 +30,8 @@ allowed-tools: Read, Grep, Glob, Write, Edit, Bash(git *), Bash(gh auth status),
 
      **Si el stack no está en la tabla, no lo fuerces al más parecido.** Django no es FastAPI,
      Laravel no es Spring, y una regla que no corresponde se desobedece con razón — y de ahí en
-     adelante se desobedecen todas. Copia `.claude/skills/stacks/_PLANTILLA.md` como
-     `<stack>.md`, llénalo **leyendo el repo** (no de memoria), y usa ese nombre en
+     adelante se desobedecen todas. Copia `templates/STACK-SKILL-PLANTILLA.md` como
+     `.claude/skills/stack-<stack>/SKILL.md`, llénalo **leyendo el repo** (no de memoria), y usa ese nombre en
      `repos[].stack`. Son diez minutos y es lo que hace que este workspace sirva para el
      siguiente proyecto, sea del lenguaje que sea.
 
@@ -69,7 +73,7 @@ allowed-tools: Read, Grep, Glob, Write, Edit, Bash(git *), Bash(gh auth status),
 
 ## Lo que NO hace
 
-- No sobreescribe `.claude/commands/` ni `.claude/agents/` — esos son el mecanismo, no la config.
+- No sobreescribe `.claude/skills/df-*/` ni `.claude/agents/` — esos son el mecanismo, no la config.
   Lo mismo con los `SKILL.md` genéricos: escribe los `CODING-STANDARDS-*`, no los toca a ellos.
 - No inventa un ejemplo de código que no exista en el repo real, solo para "llenar" una regla.
 - No mete un stack a la fuerza en la plantilla más parecida. Si no está, se crea desde el molde.

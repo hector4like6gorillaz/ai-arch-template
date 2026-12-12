@@ -26,7 +26,7 @@ plan/build/qa/review, un motor de 12 fases con compuertas, evidencia obligatoria
 git con tres capas de refuerzo, y reportes de velocidad locales.
 
 El manual completo está en `README.md`. El porqué de cada decisión, en
-`devflow-maestro/ARQUITECTURA-DEVFLOW.md`.
+`devflow-maestro/archivo/ARQUITECTURA-DEVFLOW.md` (histórico: si discrepa con los archivos reales, mandan los archivos).
 
 ## Lo que NO hay que hacer sobre el template
 
@@ -43,6 +43,6 @@ Eso sí va aquí, y es bienvenido — pero como cambio del template, no de un pr
 
 - Una regla que se aprendió trabajando: va a la skill o al documento de `workflow/` que
   corresponda, **con el caso que la motivó escrito**. Una regla sin cicatriz no se obedece.
-- Un stack nuevo: `.claude/skills/stacks/_PLANTILLA.md` es el molde.
+- Un stack nuevo: `templates/STACK-SKILL-PLANTILLA.md` es el molde.
 - Y anótalo en `devflow-maestro/CHANGELOG-TEMPLATE.md`, para que los proyectos ya instanciados
   sepan qué se les puede traer.

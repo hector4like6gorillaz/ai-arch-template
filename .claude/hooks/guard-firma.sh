@@ -8,6 +8,10 @@
 # arquitectura se coló en cuatro textos de un PR con la prohibición ya escrita desde hacía días.
 # Un documento no le gana a una instrucción que llega en cada sesión; una compuerta sí.
 #
+# Desde 2026, Claude Code trae el ajuste nativo `attribution: { commit: "", pr: "" }` en
+# .claude/settings.json, que corta la instrucción de firmar en el origen. Esta compuerta queda como
+# red de seguridad: atrapa la firma si alguien la escribe a mano o si el ajuste se pierde.
+#
 # Se apaga en devflow.config.yml → `workspace_repo.policy.no_tool_signature: false`, si algún
 # proyecto sí quiere publicar la firma. Es una decisión declarada, no un olvido.
 #

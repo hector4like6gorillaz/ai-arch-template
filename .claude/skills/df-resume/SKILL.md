@@ -1,6 +1,9 @@
 ---
-description: Reanuda una tarea pausada — encuentra su resume.md, verifica que el mundo sigue
-  coincidiendo, abre una fila nueva de velocity, y continúa desde la fase que le tocaba.
+name: df-resume
+description: >-
+  Reanuda una tarea pausada — encuentra su resume.md, verifica que el mundo sigue coincidiendo,
+  abre una fila nueva de velocity, y continúa desde la fase que le tocaba. Úsalo cuando pidan
+  retomar o continuar una tarea pausada («¿en qué nos quedamos?», «sigamos con TASK-03»).
 argument-hint: "[TASK-ID]"
 allowed-tools: Read, Edit, Write, Glob, Grep, Bash(git *), Bash(date *), Bash(cat .locks/*), AskUserQuestion
 ---

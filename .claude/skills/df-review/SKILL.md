@@ -1,6 +1,9 @@
 ---
-description: Lado revisor de un PR — la descripción de la tarea y los criterios de aceptación
-  como contexto obligatorio, commit por commit, merge solo con autorización.
+name: df-review
+description: >-
+  Lado revisor de un PR — la descripción de la tarea y los criterios de aceptación como contexto
+  obligatorio, commit por commit, merge solo con autorización. Úsalo cuando pidan revisar, aprobar
+  o mergear un PR («revisa este PR», «checa el PR 12», «¿se puede mergear?»).
 argument-hint: "[<repo>] <número de PR> [qué mirar en particular]"
 allowed-tools: Read, Grep, Bash(git *), Bash(gh pr *), AskUserQuestion
 ---

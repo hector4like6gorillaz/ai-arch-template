@@ -1,7 +1,10 @@
 ---
-description: Ejecuta las fases del motor (workflow/TASK-SESSION.md) para un plan ya aprobado,
-  despachando al agente que corresponda según el kind de cada repo tocado. Se detiene si el plan
-  no dice `aprobado`.
+name: df-build
+description: >-
+  Ejecuta las fases del motor (workflow/TASK-SESSION.md) para un plan ya aprobado, despachando al
+  agente que corresponda según el kind de cada repo tocado. Se detiene si el plan no dice
+  `aprobado`. Úsalo cuando pidan implementar, programar o arrancar una tarea cuyo plan ya está
+  aprobado («dale», «ya constrúyelo», «arranca con TASK-01»).
 argument-hint: "<TASK-ID> [primary|worktree]"
 allowed-tools: Read, Grep, Glob, Write, Edit, Bash, AskUserQuestion
 ---
